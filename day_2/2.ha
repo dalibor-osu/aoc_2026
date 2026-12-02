@@ -17,21 +17,21 @@ export fn main() void = {
 	let bytesRead = io::read(file, buffer);
 
 	const loop: []u8 = ['r', 'o', 'y', 'g', 'b', 'v'];
-	const counts: [6]u64 = [0...];
+	const orderedLoop: [6]u8 = ['r', 'v', 'b', 'g', 'y', 'o'];
+	let counts: [6]u64 = [0...];
 
 	let i = 0z;
-	for (i < len(loop); i += 1) {
-		const instruction = loop[i];
+	for (i < len(orderedLoop); i += 1) {
+		const instruction = orderedLoop[i];
 		for (let current .. buffer) {
-			if (instruction == 0 || instruction == 10) {
+			if (current == 0 || current == 10) {
 				break;
 			};
-			
+
 			if (current == instruction) counts[i] += 1;
 		};
 	};
-	
-	const orderedLoop: [6]u8 = ['r', 'v', 'b', 'g', 'y', 'o'];
+
 	let finalBuffer: [4000]u8 = [0...];
 	let finalBufferIndex = 0;
 	i = 0z;
